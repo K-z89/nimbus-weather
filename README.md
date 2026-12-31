@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="130" alt="Nimbus mascot">
 
-# 🌤️ Nimbus Weather ✨ v2
+# 🌤️ Nimbus Weather ✨ v3
 
 ### A tiny, cute weather app with animated skies ☁️🌧️❄️
 
@@ -48,6 +48,16 @@ No build step, no framework, no API key. Just open it and it works. 🚀
 - 🌡️ **°C / °F toggle**
 - 📱 **PWA** — installable, offline shell via service worker
 - ♿ **Reduced motion** respected, responsive from phone to desktop
+- 🛰️ **Precipitation radar** — animated RainViewer frames on a custom canvas, play/pause + scrubber
+- 📈 **Hourly trend tabs** — feels-like / UV / wind charts
+- 📅 **Tap any day** — detail sheet with that day's hours, sun times, rain, UV and wind
+- 🏙️ **City list** — mini temperatures for saved cities, reorder, delete, star a default
+- 📤 **Share card** — a pretty canvas-generated weather image to share or download, plus copy-summary
+- 🏝️ **Live pill + city clock** — condition at a glance, ticking local time
+- 🌇 **Golden & blue hour**, 🍃 **pollen + full AQI breakdown** (PM, ozone, NO₂, SO₂, CO)
+- 🧸 **Mascot outfits** — sunglasses, umbrella, scarf or night cap depending on the weather
+- ⚙️ **More settings** — 12/24h clock, wind & pressure units, auto-refresh interval, reduce-motion toggle
+- ✨ **Parallax sky**, staggered card entrances, animated weather icons
 
 ## 🎨 Themes
 
@@ -81,7 +91,7 @@ nimbus-weather/
 
 ## 💙 Credits
 
-Weather data by [Open-Meteo](https://open-meteo.com) · Made with ☁️ and love
+Weather data by [Open-Meteo](https://open-meteo.com) · Radar by [RainViewer](https://www.rainviewer.com) · Made with ☁️ and love
 
 ## 📜 License
 
