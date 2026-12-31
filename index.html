@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nimbus — Weather</title>
+<meta name="description" content="A beautiful weather app with animated skies, hourly and 10-day forecasts, and detailed conditions.">
+<meta name="theme-color" content="#2f6fd0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true">
+  <div id="sky-gradient"></div>
+  <div id="sun-glow"></div>
+  <div id="moon"></div>
+  <div id="stars"></div>
+  <div id="clouds"></div>
+  <canvas id="particles"></canvas>
+  <div id="sky-vignette"></div>
+</div>
+
+<header id="topbar">
+  <div class="brand">
+    <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="44" cy="18" r="9" fill="#ffd66b"/>
+      <path d="M18 46a12 12 0 0 1 1.6-23.8A15 15 0 0 1 48 27a10.5 10.5 0 0 1-2 20.9Z" fill="#fff"/>
+      <circle cx="27" cy="38" r="2.4" fill="#33506e"/><circle cx="39" cy="38" r="2.4" fill="#33506e"/>
+      <path d="M29 44q4 3.4 8 0" stroke="#33506e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="21" cy="43" r="3" fill="#ffb3c2" opacity=".8"/><circle cx="45" cy="43" r="3" fill="#ffb3c2" opacity=".8"/>
+    </svg>
+    <span>Nimbus</span>
+  </div>
+  <div class="top-actions">
+    <button id="unit-btn" class="pill-btn" type="button" aria-label="Toggle temperature unit">°C</button>
+    <button id="lang-btn" class="pill-btn" type="button" aria-label="Toggle language">فارسی</button>
+    <button id="geo-btn" class="pill-btn icon-btn" type="button" aria-label="Use my location">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="search-wrap">
+    <div id="search-box">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Search for a city">
+      <button id="save-btn" type="button" aria-label="Save city">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5 4.7 13a4.6 4.6 0 0 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 0 1 6.5 6.5Z"/></svg>
+      </button>
+    </div>
+    <ul id="search-results" hidden></ul>
+    <div id="saved-cities"></div>
+  </section>
+
+  <section id="hero">
+    <h1 id="city-name">Tehran</h1>
+    <div id="hero-temp">--°</div>
+    <div id="hero-cond">—</div>
+    <div id="hero-hl">H:--°&nbsp;&nbsp;L:--°</div>
+    <div id="hero-note" hidden></div>
+  </section>
+
+  <section class="card" id="hourly-card">
+    <p class="card-summary" id="hourly-summary"></p>
+    <div class="card-divider"></div>
+    <div id="hourly-scroll"><div id="hourly-row"></div></div>
+  </section>
+
+  <section class="card" id="daily-card">
+    <h2 class="card-title" data-i18n="forecast10">10-Day Forecast</h2>
+    <div id="daily-list"></div>
+  </section>
+
+  <section id="details-grid">
+    <article class="card detail" id="card-feels">
+      <h3 class="detail-title" data-i18n="feelsLike">Feels Like</h3>
+      <div class="detail-big" id="feels-val">--°</div>
+      <p class="detail-note" id="feels-note"></p>
+    </article>
+    <article class="card detail" id="card-uv">
+      <h3 class="detail-title" data-i18n="uvIndex">UV Index</h3>
+      <div class="detail-big" id="uv-val">--</div>
+      <div class="detail-sub" id="uv-label"></div>
+      <div class="gauge"><span id="uv-dot"></span></div>
+      <p class="detail-note" id="uv-note"></p>
+    </article>
+    <article class="card detail" id="card-wind">
+      <h3 class="detail-title" data-i18n="wind">Wind</h3>
+      <div id="wind-body">
+        <div>
+          <div class="detail-big" id="wind-val">--</div>
+          <div class="detail-sub" id="wind-unit">km/h</div>
+          <p class="detail-note" id="wind-gust"></p>
+        </div>
+        <svg id="compass" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.35)"/>
+          <g id="compass-ticks"></g>
+          <text x="50" y="16" class="compass-letter">N</text>
+          <text x="88" y="54" class="compass-letter">E</text>
+          <text x="50" y="94" class="compass-letter">S</text>
+          <text x="12" y="54" class="compass-letter">W</text>
+          <g id="compass-needle"><path d="M50 18 L56 50 L50 44 L44 50 Z" fill="#fff"/><path d="M50 82 L56 50 L50 56 L44 50 Z" fill="rgba(255,255,255,.45)"/></g>
+        </svg>
+      </div>
+    </article>
+    <article class="card detail" id="card-sun">
+      <h3 class="detail-title" data-i18n="sunrise">Sunrise</h3>
+      <div class="detail-big" id="sunrise-val">--:--</div>
+      <svg id="sun-arc" viewBox="0 0 200 92" aria-hidden="true">
+        <path d="M8 84 A 92 92 0 0 1 192 84" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
+        <path id="sun-arc-done" d="M8 84 A 92 92 0 0 1 192 84" fill="none" stroke="#ffd66b" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="0" y1="84" x2="200" y2="84" stroke="rgba(255,255,255,.45)"/>
+        <circle id="sun-dot" r="6" fill="#ffd66b"/>
+      </svg>
+      <p class="detail-note" id="sunset-note"></p>
+    </article>
+    <article class="card detail" id="card-precip">
+      <h3 class="detail-title" data-i18n="precipitation">Precipitation</h3>
+      <div class="detail-big" id="precip-val">--</div>
+      <div class="detail-sub" data-i18n="precipToday">in last 24h</div>
+      <p class="detail-note" id="precip-note"></p>
+    </article>
+    <article class="card detail" id="card-humidity">
+      <h3 class="detail-title" data-i18n="humidity">Humidity</h3>
+      <div class="detail-big" id="humidity-val">--%</div>
+      <p class="detail-note" id="dew-note"></p>
+    </article>
+    <article class="card detail" id="card-visibility">
+      <h3 class="detail-title" data-i18n="visibility">Visibility</h3>
+      <div class="detail-big" id="visibility-val">--</div>
+      <p class="detail-note" id="visibility-note"></p>
+    </article>
+    <article class="card detail" id="card-pressure">
+      <h3 class="detail-title" data-i18n="pressure">Pressure</h3>
+      <div class="detail-big" id="pressure-val">--</div>
+      <div class="detail-sub">hPa</div>
+      <svg id="pressure-gauge" viewBox="0 0 120 70" aria-hidden="true">
+        <path d="M10 62 A 52 52 0 0 1 110 62" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="5" stroke-linecap="round"/>
+        <g id="pressure-needle"><line x1="60" y1="62" x2="60" y2="24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+        <circle cx="60" cy="62" r="5" fill="#fff"/>
+      </svg>
+    </article>
+    <article class="card detail wide" id="card-aq" hidden>
+      <h3 class="detail-title" data-i18n="airQuality">Air Quality</h3>
+      <div class="detail-big" id="aq-val">--</div>
+      <div class="detail-sub" id="aq-label"></div>
+      <div class="gauge aq-gauge"><span id="aq-dot"></span></div>
+      <p class="detail-note" id="aq-note"></p>
+    </article>
+  </section>
+
+  <footer id="footer">
+    <span id="updated-at"></span>
+    <span data-i18n="dataBy">Data by Open-Meteo</span>
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
