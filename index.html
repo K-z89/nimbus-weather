@@ -18,7 +18,11 @@
   <div id="moon"></div>
   <div id="stars"></div>
   <div id="clouds"></div>
+  <div id="cloud-layer-back" aria-hidden="true"></div>
+  <div id="fog-bands" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <canvas id="particles"></canvas>
+  <div id="lightning" aria-hidden="true"></div>
+  <div id="scroll-shade"></div>
   <div id="sky-vignette"></div>
   <div id="sky-grain"></div>
 </div>
@@ -90,6 +94,13 @@
     <p class="card-summary" id="hourly-summary"></p>
     <p class="card-summary-sub" id="conditions-summary"></p>
     <div class="card-divider"></div>
+    <div class="segmented hourly-tabs" role="tablist" aria-label="Hourly metric">
+      <button type="button" role="tab" data-hourly="temp" class="selected" aria-selected="true" data-i18n="temperature">Temperature</button>
+      <button type="button" role="tab" data-hourly="feels" aria-selected="false" data-i18n="feelsLike">Feels Like</button>
+      <button type="button" role="tab" data-hourly="precip" aria-selected="false" data-i18n="precipitation">Precipitation</button>
+      <button type="button" role="tab" data-hourly="wind" aria-selected="false" data-i18n="wind">Wind</button>
+      <button type="button" role="tab" data-hourly="uv" aria-selected="false" data-i18n="uvIndex">UV Index</button>
+    </div>
     <div id="hourly-scroll"><div id="hourly-row"></div></div>
   </section>
 
@@ -105,12 +116,20 @@
   </section>
 
   <section class="card" id="radar-card">
-    <div class="chart-head"><h2 class="card-title"><span class="hdr-icon" data-hdr="radar"></span><span data-i18n="radar">Precipitation Map</span></h2><span id="radar-time"></span></div>
+    <div class="chart-head"><h2 class="card-title"><span class="hdr-icon" data-hdr="radar"></span><span id="map-title" data-i18n="radar">Precipitation Map</span></h2><span id="radar-time"></span></div>
+    <div class="segmented map-tabs" role="tablist" aria-label="Map layer">
+      <button type="button" role="tab" data-map="precip" class="selected" aria-selected="true" data-i18n="precipitation">Precipitation</button>
+      <button type="button" role="tab" data-map="temp" aria-selected="false" data-i18n="temperature">Temperature</button>
+      <button type="button" role="tab" data-map="wind" aria-selected="false" data-i18n="wind">Wind</button>
+    </div>
     <div id="radar-wrap">
-      <canvas id="radar-canvas" width="720" height="420" role="img" aria-label="Precipitation radar map"></canvas>
+      <canvas id="radar-canvas" width="720" height="420" role="img" aria-label="Weather map"></canvas>
+      <div id="map-overlay" aria-hidden="true"></div>
+      <div id="map-legend"></div>
       <div id="radar-marker" aria-hidden="true"><span></span></div>
       <div id="radar-fallback" hidden data-i18n="radarUnavailable">Radar is unavailable right now.</div>
     </div>
+    <p class="detail-note" id="map-note"></p>
     <div class="radar-controls">
       <button id="radar-play" class="pill-btn" type="button" aria-label="Play radar animation">▶</button>
       <input id="radar-slider" type="range" min="0" max="0" value="0" aria-label="Radar frame">
@@ -136,6 +155,7 @@
         <circle id="sun-dot" r="6" fill="#ffd66b"/>
       </svg>
       <p class="detail-note" id="sunset-note"></p>
+      <p class="detail-note detail-note-2" id="dawn-note"></p>
     </article>
     <article class="card detail" id="card-wind">
       <h3 class="detail-title"><span class="hdr-icon" data-hdr="wind"></span><span data-i18n="wind">Wind</span></h3>
@@ -183,6 +203,7 @@
       <div class="detail-big" id="pressure-val">--</div>
       <div class="detail-sub">hPa</div>
       <p class="detail-note" id="pressure-note"></p>
+      <p class="detail-note detail-note-2" id="pressure-trend"></p>
       <svg id="pressure-gauge" viewBox="0 0 120 70" aria-hidden="true">
         <path d="M10 62 A 52 52 0 0 1 110 62" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="5" stroke-linecap="round"/>
         <g id="pressure-needle"><line x1="60" y1="62" x2="60" y2="24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
@@ -249,8 +270,8 @@
   </section>
 
   <footer id="footer">
-    <span id="updated-at"></span>
-    <span data-i18n="dataBy">Data by Open-Meteo</span>
+    <div class="footer-main"><span id="updated-at"></span><span data-i18n="dataBy">Data by Open-Meteo</span></div>
+    <p id="about-data" data-i18n="aboutData">About weather data: forecast, air quality and geocoding by Open-Meteo; precipitation radar by RainViewer. Conditions can differ from your exact location.</p>
   </footer>
 </main>
 
@@ -297,6 +318,31 @@
       <div class="setting-row"><span data-i18n="reduceMotion">Reduce motion</span>
         <button id="motion-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Reduce motion"><span></span></button></div>
       <button id="refresh-btn" class="refresh-btn" type="button" data-i18n="refreshNow">Refresh weather now</button>
+    </div>
+
+    <h3 class="sheet-section-title" data-i18n="widgets">Widgets</h3>
+    <p class="sheet-hint" data-i18n="widgetsHint">Live previews for your current city</p>
+    <div class="widget-previews">
+      <article class="widget-preview widget-small" aria-label="Small widget preview">
+        <span class="wp-city" id="wp-small-city">—</span>
+        <strong class="wp-temp" id="wp-small-temp">--°</strong>
+        <span class="wp-icon" id="wp-small-icon"></span>
+        <span class="wp-cond" id="wp-small-cond">—</span>
+        <span class="wp-hl" id="wp-small-hl"></span>
+      </article>
+      <article class="widget-preview widget-medium" aria-label="Medium widget preview">
+        <div class="wp-left">
+          <span class="wp-city" id="wp-med-city">—</span>
+          <strong class="wp-temp" id="wp-med-temp">--°</strong>
+          <span class="wp-cond" id="wp-med-cond">—</span>
+          <span class="wp-hl" id="wp-med-hl"></span>
+        </div>
+        <div class="wp-hours" id="wp-med-hours"></div>
+      </article>
+    </div>
+    <div class="widget-actions">
+      <button id="widget-copy-btn" class="refresh-btn" type="button" data-i18n="copySummary">Copy summary</button>
+      <button id="widget-share-btn" class="refresh-btn" type="button" data-i18n="shareCard">Share card</button>
     </div>
   </section>
 </div>
