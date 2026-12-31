@@ -24,13 +24,13 @@
 
 <header id="topbar">
   <div class="brand">
-    <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+    <span class="mascot-wrap"><svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
       <circle cx="44" cy="18" r="9" fill="#ffd66b"/>
       <path d="M18 46a12 12 0 0 1 1.6-23.8A15 15 0 0 1 48 27a10.5 10.5 0 0 1-2 20.9Z" fill="#fff"/>
       <circle cx="27" cy="38" r="2.4" fill="#33506e"/><circle cx="39" cy="38" r="2.4" fill="#33506e"/>
       <path d="M29 44q4 3.4 8 0" stroke="#33506e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
       <circle cx="21" cy="43" r="3" fill="#ffb3c2" opacity=".8"/><circle cx="45" cy="43" r="3" fill="#ffb3c2" opacity=".8"/>
-    </svg>
+    </svg><span id="mascot-gear" aria-hidden="true"></span></span>
     <span>Nimbus</span>
   </div>
   <div class="top-actions">
@@ -47,6 +47,7 @@
     </button>
   </div>
 </header>
+<div id="live-pill" role="status" aria-live="polite"><span id="live-pill-icon"></span><span id="live-pill-text">—</span><span id="live-pill-clock"></span></div>
 
 <main id="app">
   <section id="search-wrap">
@@ -58,6 +59,7 @@
       </button>
     </div>
     <ul id="search-results" hidden></ul>
+    <div class="city-tools"><button id="city-list-btn" class="pill-btn" type="button" data-i18n="myCities">My Cities</button></div>
     <div id="saved-cities"></div>
     <div id="city-dots" aria-label="Saved cities"></div>
   </section>
@@ -67,12 +69,19 @@
     <div id="hero-temp">--°</div>
     <div id="hero-cond">—</div>
     <div id="hero-hl">H:--°&nbsp;&nbsp;L:--°</div>
+    <div id="hero-clock" aria-label="Local time"></div>
+    <div id="hero-actions">
+      <button id="share-btn" class="pill-btn" type="button" data-i18n="shareCard">Share card</button>
+      <button id="copy-btn" class="pill-btn" type="button" data-i18n="copySummary">Copy summary</button>
+    </div>
     <div id="hero-note" hidden></div>
   </section>
 
   <section id="severe-banner" class="severe-banner" hidden role="alert">
     <span class="severe-icon" aria-hidden="true">!</span>
-    <div><strong id="severe-title"></strong><p id="severe-text"></p></div>
+    <div class="severe-body"><strong id="severe-title"></strong><p id="severe-text"></p>
+    <button id="alert-toggle" type="button" aria-expanded="false" data-i18n="alertDetails">Alert details</button>
+    <ul id="alert-detail" hidden></ul></div>
   </section>
 
   <section class="card summary-card" id="summary-card">
@@ -84,6 +93,30 @@
     <p class="card-summary" id="hourly-summary"></p>
     <div class="card-divider"></div>
     <div id="hourly-scroll"><div id="hourly-row"></div></div>
+  </section>
+
+  <section class="card" id="radar-card">
+    <div class="chart-head"><h2 class="card-title" data-i18n="radar">Precipitation Radar</h2><span id="radar-time"></span></div>
+    <div id="radar-wrap">
+      <canvas id="radar-canvas" width="720" height="420" role="img" aria-label="Precipitation radar map"></canvas>
+      <div id="radar-marker" aria-hidden="true"><span></span></div>
+      <div id="radar-fallback" hidden data-i18n="radarUnavailable">Radar is unavailable right now.</div>
+    </div>
+    <div class="radar-controls">
+      <button id="radar-play" class="pill-btn" type="button" aria-label="Play radar animation">▶</button>
+      <input id="radar-slider" type="range" min="0" max="0" value="0" aria-label="Radar frame">
+      <span class="radar-credit">RainViewer</span>
+    </div>
+  </section>
+
+  <section class="card" id="trend-card">
+    <div class="chart-head"><h2 class="card-title" data-i18n="hourlyTrends">Hourly Trends</h2><span id="trend-peak"></span></div>
+    <div class="segmented trend-tabs" role="tablist" aria-label="Hourly trend">
+      <button type="button" role="tab" data-trend="feels" class="selected" data-i18n="feelsLike">Feels Like</button>
+      <button type="button" role="tab" data-trend="uv" data-i18n="uvIndex">UV Index</button>
+      <button type="button" role="tab" data-trend="wind" data-i18n="wind">Wind</button>
+    </div>
+    <div id="trend-chart" class="mini-chart"></div>
   </section>
 
   <section class="card" id="daily-card">
@@ -181,13 +214,31 @@
       </div>
       <p class="detail-note" id="moon-note"></p>
     </article>
+    <article class="card detail" id="card-golden">
+      <h3 class="detail-title" data-i18n="goldenHour">Golden Hour</h3>
+      <div class="detail-big small-big" id="golden-val">--</div>
+      <p class="detail-note" id="blue-note"></p>
+    </article>
+    <article class="card detail" id="card-pollen">
+      <h3 class="detail-title" data-i18n="pollen">Pollen</h3>
+      <div class="detail-big" id="pollen-val">--</div>
+      <div class="detail-sub" id="pollen-label"></div>
+      <p class="detail-note" id="pollen-note"></p>
+    </article>
     <article class="card detail wide" id="card-aq" hidden>
       <h3 class="detail-title" data-i18n="airQuality">Air Quality</h3>
       <div class="detail-big" id="aq-val">--</div>
       <div class="detail-sub" id="aq-label"></div>
       <div class="gauge aq-gauge"><span id="aq-dot"></span></div>
-      <p class="detail-note" id="aq-note"></p>
+      <p class="detail-note" id="aq-note"></p><div id="aq-breakdown" class="aq-breakdown"></div>
     </article>
+  </section>
+
+  <section id="widget-strip" aria-label="Weather widgets">
+    <article class="widget-mini card"><span data-i18n="feelsLike">Feels Like</span><strong id="widget-feels">--°</strong></article>
+    <article class="widget-mini card"><span data-i18n="uvIndex">UV Index</span><strong id="widget-uv">--</strong></article>
+    <article class="widget-mini card"><span data-i18n="wind">Wind</span><strong id="widget-wind">--</strong></article>
+    <article class="widget-mini card"><span data-i18n="humidity">Humidity</span><strong id="widget-humidity">--%</strong></article>
   </section>
 
   <footer id="footer">
@@ -226,11 +277,40 @@
           <button type="button" data-lang="fa">فارسی</button>
         </div>
       </div>
+      <div class="setting-row"><span data-i18n="timeFormat">Time format</span>
+        <div class="segmented" id="clock-segment"><button type="button" data-clock="12">12h</button><button type="button" data-clock="24">24h</button></div></div>
+      <div class="setting-row"><span data-i18n="windUnit">Wind unit</span>
+        <div class="segmented" id="wind-segment"><button type="button" data-wind="kmh">km/h</button><button type="button" data-wind="mph">mph</button><button type="button" data-wind="ms">m/s</button></div></div>
+      <div class="setting-row"><span data-i18n="pressureUnit">Pressure unit</span>
+        <div class="segmented" id="pressure-segment"><button type="button" data-pressure="hpa">hPa</button><button type="button" data-pressure="inhg">inHg</button><button type="button" data-pressure="mmhg">mmHg</button></div></div>
+      <div class="setting-row"><span data-i18n="autoRefresh">Auto-refresh</span>
+        <div class="segmented" id="refresh-segment"><button type="button" data-refresh="0" data-i18n="off">Off</button><button type="button" data-refresh="5">5m</button><button type="button" data-refresh="15">15m</button><button type="button" data-refresh="30">30m</button></div></div>
+      <div class="setting-row"><span data-i18n="reduceMotion">Reduce motion</span>
+        <button id="motion-toggle" class="switch" type="button" role="switch" aria-checked="false" aria-label="Reduce motion"><span></span></button></div>
       <button id="refresh-btn" class="refresh-btn" type="button" data-i18n="refreshNow">Refresh weather now</button>
     </div>
   </section>
 </div>
 
+<div id="day-backdrop" class="sheet-backdrop" hidden>
+  <section id="day-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="day-sheet-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="day-sheet-title">—</h2><p id="day-sheet-subtitle"></p></div>
+    <button class="sheet-close" data-close="day" type="button" aria-label="Close">×</button></div>
+    <div id="day-sheet-body"></div>
+  </section>
+</div>
+
+<div id="city-backdrop" class="sheet-backdrop" hidden>
+  <section id="city-sheet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="city-sheet-title">
+    <div class="sheet-grabber" aria-hidden="true"></div>
+    <div class="sheet-head"><div><h2 id="city-sheet-title" data-i18n="myCities">My Cities</h2><p data-i18n="myCitiesHint">Tap a city, star a default, reorder your favorites</p></div>
+    <button class="sheet-close" data-close="city" type="button" aria-label="Close">×</button></div>
+    <div id="city-list"></div>
+  </section>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <script src="script.js"></script>
 </body>
 </html>
