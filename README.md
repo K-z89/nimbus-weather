@@ -1,0 +1,75 @@
+<div align="center">
+
+<img src="assets/icon.svg" width="130" alt="Nimbus mascot">
+
+# 🌤️ Nimbus Weather ✨
+
+### A tiny, cute weather app with animated skies ☁️🌧️❄️
+
+*Big temperatures, glassy cards, drifting clouds — and a little cloud friend watching over your forecast* 🥰
+
+![HTML](https://img.shields.io/badge/HTML5-vanilla-orange?style=for-the-badge&logo=html5)
+![CSS](https://img.shields.io/badge/CSS3-animated-blue?style=for-the-badge&logo=css3)
+![JS](https://img.shields.io/badge/JavaScript-no_build-yellow?style=for-the-badge&logo=javascript)
+![PWA](https://img.shields.io/badge/PWA-installable-purple?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+</div>
+
+---
+
+## 🌈 What is this?
+
+**Nimbus** is a complete weather web app inspired by the iPhone Weather experience — huge temperature, hourly forecast with a temperature curve, a 10-day outlook with range bars, and a grid of detail cards — all floating on a living sky that changes with the real conditions outside. ☀️🌙
+
+No build step, no framework, no API key. Just open it and it works. 🚀
+
+## ✨ Features
+
+- 🌡️ **Hero display** — city, giant temperature, condition, high/low
+- 🕐 **Hourly forecast** — 24 hours, icons, rain chances, temperature curve
+- 📅 **10-day forecast** — range bars with a "now" dot, just like iOS
+- 🧭 **Detail cards** — feels-like, UV gauge, wind compass, sunrise/sunset arc, precipitation, humidity + dew point, visibility, pressure gauge
+- 🍃 **Air quality** — US AQI with a color gauge (Open-Meteo AQ)
+- 🎬 **Animated sky** — gradient scenes for clear/cloudy/rain/snow/storm/fog, sun glow, moon, twinkling stars, drifting clouds, canvas rain & snow
+- 🔍 **City search** — autocomplete powered by Open-Meteo geocoding
+- 💖 **Saved cities** — tap the heart, chips are stored locally
+- 📍 **Geolocation** — one tap to your local weather
+- 🌍 **English / فارسی** — full RTL Persian mode with Persian digits
+- 🌡️ **°C / °F toggle**
+- 📱 **PWA** — installable, offline shell via service worker
+- ♿ **Reduced motion** respected, responsive from phone to desktop
+
+## 🛰️ Data
+
+All data comes from the free [Open-Meteo](https://open-meteo.com) APIs — forecast, geocoding, and air quality. No key needed. If the network is unavailable, Nimbus gracefully shows demo weather instead of breaking. 🛟
+
+## 🚀 Run it
+
+```bash
+# any static server works
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+Or deploy straight to **GitHub Pages**: push this folder to a repo and enable Pages on the branch. Done. 🎉
+
+## 🗂️ Structure
+
+```
+nimbus-weather/
+├── index.html            # layout & cards
+├── style.css             # glass surfaces + animated sky scenes
+├── script.js             # data, rendering, particles, i18n
+├── manifest.webmanifest  # PWA manifest
+├── sw.js                 # service worker (offline shell)
+└── assets/               # mascot icon (svg + png)
+```
+
+## 💙 Credits
+
+Weather data by [Open-Meteo](https://open-meteo.com) · Made with ☁️ and love
+
+## 📜 License
+
+[MIT](LICENSE) — do whatever makes you happy 🌤️
