@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="130" alt="Nimbus mascot">
 
-# 🌤️ Nimbus Weather ✨ v3
+# 🌤️ Nimbus Weather ✨ v4
 
 ### A tiny, cute weather app with animated skies ☁️🌧️❄️
 
@@ -58,6 +58,12 @@ No build step, no framework, no API key. Just open it and it works. 🚀
 - 🧸 **Mascot outfits** — sunglasses, umbrella, scarf or night cap depending on the weather
 - ⚙️ **More settings** — 12/24h clock, wind & pressure units, auto-refresh interval, reduce-motion toggle
 - ✨ **Parallax sky**, staggered card entrances, animated weather icons
+- 🍎 **iPhone-fidelity layout (v4)** — SF-style typography, huge thin hero temperature, translucent material cards with hairline separators and symbol-style card headers, iOS order: hourly → 10-day → precipitation map → detail grid (UV, Sunset, Wind, Precipitation, Feels Like, Humidity, Visibility, Pressure, Air Quality, Moon)
+- 📌 **Condensed header** — hero shrinks on scroll and city + temperature pin to the top, just like iOS
+- 🌦️ **Next-hours precipitation** — 15-minute bars from Open-Meteo `minutely_15` with a plain-language summary
+- 🏙️ **Full-screen city list** — gradient mini cards per city (local time, temperature, condition, H/L), search-to-add at the top, swipe to delete
+- 🌅 **Living sky** — sun and moon travel across the sky by time of day, subtle film grain + vignette
+- ⚙️ **iOS grouped settings** — grouped rows with hairlines and green switches
 
 ## 🎨 Themes
 

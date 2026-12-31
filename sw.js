@@ -1,4 +1,4 @@
-const CACHE = "nimbus-v3";
+const CACHE = "nimbus-v4";
 const ASSETS = ["./", "index.html", "style.css", "script.js", "manifest.webmanifest", "assets/icon.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
