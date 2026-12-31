@@ -65,6 +65,30 @@ const I18N = {
     pressureNormal: "Pressure is near the seasonal average.",
     humidityNote: (dew) => `The dew point is ${dew} right now.`,
     sunriseNote: (t) => `Sunset: ${t}`, sunsetNote: (t) => `Sunrise: ${t}`,
+    temperature: "Temperature", widgets: "Widgets", widgetsHint: "Live previews for your current city",
+    aboutData: "About weather data: forecast, air quality and geocoding by Open-Meteo; precipitation radar by RainViewer. Conditions can differ from your exact location.",
+    mapPrecip: "Precipitation Map", mapTemp: "Temperature Map", mapWind: "Wind Map",
+    mapApprox: "Temperature and wind layers are a local approximation from forecast data, not radar tiles.",
+    mapLegendPrecip: "Light → heavy precipitation", mapLegendTemp: "Cold → hot", mapLegendWind: "Calm → strong wind",
+    dayExpand: "Show day details", dayCollapse: "Hide day details", fullDetails: "Full details",
+    uvProtectLow: "No sun protection needed right now.", uvProtectMod: "Use sunscreen and seek shade around midday.",
+    uvProtectHigh: "Sunscreen, a hat and shade are recommended.", uvProtectVery: "Extra protection is essential; limit midday sun.",
+    uvProtectExtreme: "Avoid midday sun; unprotected skin can burn quickly.",
+    feelsDiffWarmer: (d) => `Feels ${d} warmer than the actual temperature.`,
+    feelsDiffColder: (d) => `Feels ${d} colder than the actual temperature.`,
+    feelsDiffSame: "Feels about the same as the actual temperature.",
+    dewComfortDry: "The air feels dry and comfortable.", dewComfortOk: "Humidity feels comfortable.",
+    dewComfortMuggy: "The air feels muggy.", dewComfortOppressive: "The air feels oppressive and very humid.",
+    pressureRising: "↗ Rising over the last hours.", pressureFalling: "↘ Falling over the last hours.",
+    pressureSteady: "→ Steady over the last hours.",
+    precipLastNext: (last, next) => `${last} in the last 24h · ${next} expected in the next 24h.`,
+    aqHealthGood: "Air quality is good for outdoor activities.",
+    aqHealthMod: "Sensitive people should watch for symptoms outdoors.",
+    aqHealthSensitive: "Sensitive groups should reduce prolonged outdoor exertion.",
+    aqHealthBad: "Everyone should reduce prolonged outdoor exertion.",
+    moonTimes: (rise, set) => `Moonrise ≈ ${rise} · Moonset ≈ ${set} (approx.)`,
+    dawnDusk: (dawn, dusk) => `Dawn ${dawn} · Dusk ${dusk}`,
+    visSentence: (km) => `You can see about ${km} away right now.`,
     cond: {
       clear: "Clear", mainlyClear: "Mainly Clear", partly: "Partly Cloudy", overcast: "Cloudy",
       fog: "Foggy", drizzle: "Drizzle", rain: "Rain", freezingRain: "Freezing Rain",
@@ -132,6 +156,30 @@ const I18N = {
     pressureNormal: "فشار نزدیک میانگین فصلی است.",
     humidityNote: (dew) => `نقطه شبنم در حال حاضر ${dew} است.`,
     sunriseNote: (t) => `غروب خورشید: ${t}`, sunsetNote: (t) => `طلوع خورشید: ${t}`,
+    temperature: "دما", widgets: "ویجت‌ها", widgetsHint: "پیش‌نمایش زنده شهر فعلی",
+    aboutData: "درباره داده‌های هوا: پیش‌بینی، کیفیت هوا و جستجوی شهر از Open-Meteo و رادار بارش از RainViewer است. شرایط ممکن است با موقعیت دقیق شما متفاوت باشد.",
+    mapPrecip: "نقشه بارش", mapTemp: "نقشه دما", mapWind: "نقشه باد",
+    mapApprox: "لایه‌های دما و باد تقریب محلی از داده پیش‌بینی‌اند، نه تایل رادار.",
+    mapLegendPrecip: "بارش کم ← شدید", mapLegendTemp: "سرد ← گرم", mapLegendWind: "آرام ← باد شدید",
+    dayExpand: "نمایش جزئیات روز", dayCollapse: "پنهان کردن جزئیات روز", fullDetails: "جزئیات کامل",
+    uvProtectLow: "در حال حاضر نیازی به محافظت در برابر آفتاب نیست.", uvProtectMod: "ضدآفتاب بزنید و ظهر در سایه بمانید.",
+    uvProtectHigh: "ضدآفتاب، کلاه و سایه توصیه می‌شود.", uvProtectVery: "محافظت بیشتر ضروری است؛ آفتاب ظهر را محدود کنید.",
+    uvProtectExtreme: "از آفتاب ظهر دوری کنید؛ پوست بدون محافظ سریع می‌سوزد.",
+    feelsDiffWarmer: (d) => `${d} گرم‌تر از دمای واقعی احساس می‌شود.`,
+    feelsDiffColder: (d) => `${d} سردتر از دمای واقعی احساس می‌شود.`,
+    feelsDiffSame: "تقریباً مثل دمای واقعی احساس می‌شود.",
+    dewComfortDry: "هوا خشک و راحت احساس می‌شود.", dewComfortOk: "رطوبت هوا راحت است.",
+    dewComfortMuggy: "هوا شرجی احساس می‌شود.", dewComfortOppressive: "هوا بسیار مرطوب و سنگین است.",
+    pressureRising: "↗ در ساعت‌های گذشته در حال افزایش است.", pressureFalling: "↘ در ساعت‌های گذشته در حال کاهش است.",
+    pressureSteady: "→ در ساعت‌های گذشته پایدار است.",
+    precipLastNext: (last, next) => `${last} در ۲۴ ساعت گذشته · ${next} در ۲۴ ساعت آینده پیش‌بینی می‌شود.`,
+    aqHealthGood: "کیفیت هوا برای فعالیت بیرون از خانه خوب است.",
+    aqHealthMod: "افراد حساس هنگام فعالیت بیرون مراقب علائم باشند.",
+    aqHealthSensitive: "گروه‌های حساس فعالیت طولانی بیرون را کم کنند.",
+    aqHealthBad: "همه فعالیت طولانی بیرون از خانه را کم کنند.",
+    moonTimes: (rise, set) => `طلوع ماه ≈ ${rise} · غروب ماه ≈ ${set} (تقریبی)`,
+    dawnDusk: (dawn, dusk) => `سپیده‌دم ${dawn} · گرگ‌ومیش ${dusk}`,
+    visSentence: (km) => `در حال حاضر حدود ${km} را می‌توانید ببینید.`,
     cond: {
       clear: "صاف", mainlyClear: "عمدتاً صاف", partly: "نیمه‌ابری", overcast: "ابری",
       fog: "مه‌آلود", drizzle: "نم‌نم باران", rain: "بارانی", freezingRain: "باران یخ‌زده",
@@ -266,6 +314,7 @@ const state = {
   pressureUnit: store.get("pressureUnit", "hpa"), refreshMin: store.get("refreshMin", 15),
   reduceMotion: store.get("reduceMotion", reducedMotion),
   defaultCity: store.get("defaultCity", null), trend: "feels",
+  hourlyMetric: "temp", mapLayer: "precip", expandedDay: null, lastUpdated: null,
   data: null, aq: null, demo: false,
 };
 const t = () => I18N[state.lang];
@@ -299,7 +348,7 @@ const hourLabel = (iso) => {
 function demoData() {
   const now = new Date(); now.setMinutes(0, 0, 0);
   const iso = (d) => d.toISOString().slice(0, 16);
-  const hourly = { time: [], temperature_2m: [], apparent_temperature: [], weather_code: [], precipitation_probability: [], precipitation: [], wind_speed_10m: [], uv_index: [], dew_point_2m: [], visibility: [] };
+  const hourly = { time: [], temperature_2m: [], apparent_temperature: [], weather_code: [], precipitation_probability: [], precipitation: [], wind_speed_10m: [], uv_index: [], dew_point_2m: [], visibility: [], pressure_msl: [], wind_gusts_10m: [], wind_direction_10m: [] };
   for (let i = -6; i < 240; i++) {
     const d = new Date(now.getTime() + i * 3600e3), h = d.getHours();
     hourly.time.push(iso(d));
@@ -311,6 +360,9 @@ function demoData() {
     hourly.apparent_temperature.push(hourly.temperature_2m[hourly.temperature_2m.length - 1] + 1.2);
     hourly.uv_index.push(Math.max(0, 8 * Math.sin((h - 6) / 12 * Math.PI)));
     hourly.dew_point_2m.push(13); hourly.visibility.push(22000);
+    hourly.pressure_msl.push(1016 + Math.round(3*Math.sin(i/18)));
+    hourly.wind_gusts_10m.push(hourly.wind_speed_10m[hourly.wind_speed_10m.length-1]+12);
+    hourly.wind_direction_10m.push(315);
   }
   const daily = { time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [], apparent_temperature_max: [], apparent_temperature_min: [], sunrise: [], sunset: [], uv_index_max: [], precipitation_sum: [], precipitation_probability_max: [], wind_speed_10m_max: [], wind_gusts_10m_max: [] };
   const codes = [1, 2, 61, 0, 0, 2, 80, 1, 3, 0];
@@ -350,7 +402,7 @@ async function loadWeather() {
   const { latitude: lat, longitude: lon } = state.city;
   const url = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
     "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m" +
-    "&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,dew_point_2m,visibility" +
+    "&hourly=temperature_2m,apparent_temperature,weather_code,precipitation_probability,precipitation,wind_speed_10m,uv_index,dew_point_2m,visibility,pressure_msl,wind_gusts_10m,wind_direction_10m" +
     "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max" +
     "&minutely_15=precipitation,weather_code&timezone=auto&forecast_days=10&past_hours=6";
   const aqUrl = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=" + lat + "&longitude=" + lon +
@@ -532,7 +584,9 @@ function renderMoon(dateIso) {
   const index = Math.floor(((phase + 1 / 16) % 1) * 8);
   $("#moon-val").textContent = `${faDigits(illumination)}%`;
   $("#moon-label").textContent = `${t().moonNames[index]} · ${t().illuminated}`;
-  $("#moon-note").textContent = t().moonNote(num(age, 1));
+  const riseH = (6 + phase * 24) % 24, setH = (riseH + 12.4) % 24;
+  const hm = (h) => { const d = new Date(dateIso); d.setHours(Math.floor(h), Math.round((h % 1) * 60), 0, 0); return fmtTime(d.toISOString()); };
+  $("#moon-note").textContent = t().moonNote(num(age, 1)) + " " + t().moonTimes(hm(riseH), hm(setH));
   const shift = phase <= .5 ? (phase * 2 * 104 - 104) : ((1 - phase) * 2 * 104 - 104);
   $("#moon-shadow").style.transform = `translateX(${shift.toFixed(1)}%)`;
 }
@@ -579,33 +633,23 @@ function render() {
   const sky = $("#sky");
   sky.dataset.scene = sunsetish ? "sunset" : `${fam}-${cur.is_day ? "day" : "night"}`;
   sky.dataset.night = cur.is_day ? "0" : "1";
+  sky.dataset.family = fam;
+  document.body.dataset.family = fam;
   buildClouds(fam);
+  updateLightning(fam);
   startParticles(fam);
 
   /* hourly */
   $("#hourly-summary").textContent = L.summary(cond, temp(daily.temperature_2m_max[0]), temp(daily.temperature_2m_min[0]));
   const start = currentHourIndex(data);
-  const hours = [];
-  for (let i = start; i < Math.min(start + 24, hourly.time.length); i++) {
-    const h = new Date(hourly.time[i]).getHours();
-    hours.push({
-      label: i === start ? L.now : hourLabel(hourly.time[i]),
-      code: hourly.weather_code[i], temp: hourly.temperature_2m[i],
-      pop: hourly.precipitation_probability ? hourly.precipitation_probability[i] : null,
-      isDay: h >= 6 && h < 20 ? 1 : 0, now: i === start,
-    });
-  }
-  const row = $("#hourly-row");
-  row.innerHTML = hours.map((h) => `
-    <div class="hour${h.now ? " now" : ""}">
-      <div class="hour-time">${h.label}</div>
-      <div class="hour-icon">${icon(h.code, h.isDay)}</div>
-      <div class="hour-pop">${h.pop >= 20 ? faDigits(h.pop) + "%" : ""}</div>
-      <div class="hour-temp">${temp(h.temp)}</div>
-    </div>`).join("");
-  drawHourlyCurve(row, hours);
+  renderHourlyStrip(data, start);
+  document.querySelectorAll("[data-hourly]").forEach((b) => {
+    b.classList.toggle("selected", b.dataset.hourly === state.hourlyMetric);
+    b.setAttribute("aria-selected", String(b.dataset.hourly === state.hourlyMetric));
+    b.tabIndex = b.dataset.hourly === state.hourlyMetric ? 0 : -1;
+  });
 
-  /* daily */
+  /* daily: range bars share one global week scale, like iOS */
   const lo = Math.min(...daily.temperature_2m_min), hi = Math.max(...daily.temperature_2m_max);
   const span = Math.max(hi - lo, 1);
   $("#daily-list").innerHTML = daily.time.map((day, i) => {
@@ -615,29 +659,57 @@ function render() {
     const left = ((dLo - lo) / span * 100).toFixed(1), width = Math.max((dHi - dLo) / span * 100, 4).toFixed(1);
     const pop = daily.precipitation_probability_max ? daily.precipitation_probability_max[i] : null;
     const nowPct = i === 0 ? Math.min(100, Math.max(0, (cur.temperature_2m - lo) / span * 100)) : null;
-    return `<button type="button" class="day" data-day="${i}" aria-label="${name} ${temp(dHi)} ${temp(dLo)}">
-      <div class="day-name">${name}<span class="day-chevron" aria-hidden="true">›</span></div>
-      <div><div class="day-icon">${icon(daily.weather_code[i], 1)}</div>
-      <div class="day-pop">${pop >= 20 ? faDigits(pop) + "%" : ""}</div></div>
-      <div class="day-lo">${temp(dLo)}</div>
-      <div class="range"><div class="range-fill" style="inset-inline-start:${left}%;width:${width}%"></div>
-      ${nowPct != null ? `<div class="range-now" style="inset-inline-start:${nowPct}%"></div>` : ""}</div>
-      <div class="day-hi">${temp(dHi)}</div>
-    </button>`;
+    const expanded = state.expandedDay === i;
+    const dayHours = data.hourly.time.map((x, idx) => [x, idx]).filter(([x]) => x.startsWith(day));
+    const strip = dayHours.filter((_, k) => k % 3 === 0).map(([x, idx]) => {
+      const h = new Date(x).getHours();
+      return `<div class="day-hour"><span>${hourLabel(x)}</span>${icon(data.hourly.weather_code[idx], h >= 6 && h < 20 ? 1 : 0)}<strong>${temp(data.hourly.temperature_2m[idx])}</strong></div>`;
+    }).join("");
+    return `<div class="day-wrap${expanded ? " expanded" : ""}">
+      <button type="button" class="day" data-day="${i}" aria-expanded="${expanded}" aria-label="${name} ${temp(dHi)} ${temp(dLo)} ${expanded ? L.dayCollapse : L.dayExpand}">
+        <span class="day-name">${name}<span class="day-chevron" aria-hidden="true">›</span></span>
+        <span><span class="day-icon">${icon(daily.weather_code[i], 1)}</span>
+        <span class="day-pop">${pop >= 20 ? "💧" + faDigits(pop) + "%" : ""}</span></span>
+        <span class="day-lo">${temp(dLo)}</span>
+        <span class="range"><span class="range-fill" style="inset-inline-start:${left}%;width:${width}%"></span>
+        ${nowPct != null ? `<span class="range-now" style="inset-inline-start:${nowPct}%"></span>` : ""}</span>
+        <span class="day-hi">${temp(dHi)}</span>
+      </button>
+      <div class="day-expand" ${expanded ? "" : "hidden"}>
+        <div class="day-hours-strip">${strip}</div>
+        <div class="day-facts">
+          <div class="day-fact"><span>${L.sunrise}</span><strong>${fmtTime(daily.sunrise[i])}</strong></div>
+          <div class="day-fact"><span>${L.sunset}</span><strong>${fmtTime(daily.sunset[i])}</strong></div>
+          <div class="day-fact"><span>${L.precipitation}</span><strong>${num(daily.precipitation_sum?.[i], 1)} mm</strong></div>
+          <div class="day-fact"><span>${L.uvIndex}</span><strong>${num(daily.uv_index_max?.[i], 1)}</strong></div>
+          <div class="day-fact"><span>${L.maxWind}</span><strong>${windText(daily.wind_speed_10m_max?.[i])}</strong></div>
+          <div class="day-fact"><span>${L.feelsLike}</span><strong>${temp(daily.apparent_temperature_max?.[i])} / ${temp(daily.apparent_temperature_min?.[i])}</strong></div>
+        </div>
+        <button type="button" class="pill-btn day-full-btn" data-day-full="${i}">${L.fullDetails}</button>
+      </div>
+    </div>`;
   }).join("");
   $("#daily-list").querySelectorAll("[data-day]").forEach((row) =>
-    row.addEventListener("click", () => openDaySheet(Number(row.dataset.day))));
+    row.addEventListener("click", () => {
+      const i = Number(row.dataset.day);
+      state.expandedDay = state.expandedDay === i ? null : i;
+      haptic(8); render();
+    }));
+  $("#daily-list").querySelectorAll("[data-day-full]").forEach((btn) =>
+    btn.addEventListener("click", () => openDaySheet(Number(btn.dataset.dayFull))));
 
   /* details */
   const hiIdx = start;
   $("#feels-val").textContent = temp(cur.apparent_temperature);
   const diff = cur.apparent_temperature - cur.temperature_2m;
-  $("#feels-note").textContent = Math.abs(diff) < 1.5 ? L.feelsSimilar : diff > 0 ? L.feelsWarmer : L.feelsColder;
+  $("#feels-note").textContent = (Math.abs(diff) < 1 ? L.feelsDiffSame
+    : diff > 0 ? L.feelsDiffWarmer(temp(Math.abs(diff)).replace("°","") + "°") : L.feelsDiffColder(temp(Math.abs(diff)).replace("°","") + "°"))
+    + " " + (Math.abs(diff) < 1.5 ? L.feelsSimilar : diff > 0 ? L.feelsWarmer : L.feelsColder);
 
   const uv = daily.uv_index_max ? daily.uv_index_max[0] : null;
   $("#uv-val").textContent = num(uv);
-  const uvBand = uv == null ? null : uv < 3 ? [L.uvLow, L.uvNoteLow] : uv < 6 ? [L.uvMod, L.uvNoteMod]
-    : uv < 8 ? [L.uvHigh, L.uvNoteHigh] : uv < 11 ? [L.uvVeryHigh, L.uvNoteHigh] : [L.uvExtreme, L.uvNoteExtreme];
+  const uvBand = uv == null ? null : uv < 3 ? [L.uvLow, L.uvProtectLow] : uv < 6 ? [L.uvMod, L.uvProtectMod]
+    : uv < 8 ? [L.uvHigh, L.uvProtectHigh] : uv < 11 ? [L.uvVeryHigh, L.uvProtectVery] : [L.uvExtreme, L.uvProtectExtreme];
   $("#uv-label").textContent = uvBand ? uvBand[0] : "";
   $("#uv-note").textContent = uvBand ? uvBand[1] : "";
   $("#uv-dot").style.left = uv == null ? "0%" : Math.min(uv / 12 * 100, 100) + "%";
@@ -655,21 +727,29 @@ function render() {
   if (sunTitle) { sunTitle.dataset.i18n = showSunset ? "sunset" : "sunrise"; sunTitle.textContent = showSunset ? L.sunset : L.sunrise; }
   $("#sunrise-val").textContent = fmtTime(showSunset ? daily.sunset[0] : daily.sunrise[0]);
   $("#sunset-note").textContent = showSunset ? L.sunsetNote(fmtTime(daily.sunrise[0])) : L.sunriseNote(fmtTime(daily.sunset[0]));
+  const dawnEl = $("#dawn-note");
+  if (dawnEl) {
+    const shift = (iso, min) => { const d = new Date(iso); d.setMinutes(d.getMinutes() + min); return d.toISOString(); };
+    dawnEl.textContent = L.dawnDusk(fmtTime(shift(daily.sunrise[0], -30)), fmtTime(shift(daily.sunset[0], 30)));
+  }
   drawSunArc(daily.sunrise[0], daily.sunset[0], cur.time);
 
-  const precip24 = daily.precipitation_sum ? daily.precipitation_sum[0] : null;
-  $("#precip-val").textContent = precip24 == null ? "--" : num(precip24, precip24 < 10 ? 1 : 0) + " mm";
-  const nextPrecip = daily.precipitation_sum && daily.precipitation_sum[1] != null ? daily.precipitation_sum[1] : null;
-  $("#precip-note").textContent = nextPrecip > 0.1
-    ? `${num(nextPrecip, 1)} mm ${L.precipNext}` : L.precipNone;
+  const precipArr = hourly.precipitation || [];
+  const last24 = precipArr.slice(Math.max(0, start - 24), start).reduce((a, v) => a + (Number(v) || 0), 0);
+  const next24 = precipArr.slice(start, start + 24).reduce((a, v) => a + (Number(v) || 0), 0);
+  $("#precip-val").textContent = num(last24, last24 < 10 ? 1 : 0) + " mm";
+  $("#precip-note").textContent = L.precipLastNext(num(last24, 1) + " mm", num(next24, 1) + " mm");
 
   $("#humidity-val").textContent = num(cur.relative_humidity_2m) + "%";
   const dew = hourly.dew_point_2m ? hourly.dew_point_2m[hiIdx] : null;
-  $("#dew-note").textContent = dew != null ? L.humidityNote(temp(dew)) : "";
+  $("#dew-note").textContent = dew != null ? L.humidityNote(temp(dew)) + " " +
+    (dew < 10 ? L.dewComfortDry : dew < 16 ? L.dewComfortOk : dew < 21 ? L.dewComfortMuggy : L.dewComfortOppressive) : "";
 
   const vis = hourly.visibility ? hourly.visibility[hiIdx] : null;
   $("#visibility-val").textContent = vis == null ? "--" : num(vis / 1000, vis < 10000 ? 1 : 0) + " km";
-  $("#visibility-note").textContent = vis == null ? "" : vis >= 20000 ? L.visClear : vis >= 10000 ? L.visGood : vis >= 4000 ? L.visHazy : L.visFog;
+  $("#visibility-note").textContent = vis == null ? "" :
+    (vis >= 20000 ? L.visClear : vis >= 10000 ? L.visGood : vis >= 4000 ? L.visHazy : L.visFog)
+    + " " + L.visSentence(num(vis / 1000, vis < 10000 ? 1 : 0) + " km");
 
   $("#pressure-val").textContent = num(pressureConv(cur.pressure_msl), state.pressureUnit === "inhg" ? 2 : 0);
   const pUnit = $("#card-pressure .detail-sub"); if (pUnit) pUnit.textContent = pressureLabel();
@@ -677,6 +757,13 @@ function render() {
   $("#pressure-needle").style.transform = `rotate(${pAngle}deg)`;
   $("#pressure-note").textContent = cur.pressure_msl == null ? ""
     : cur.pressure_msl >= 1022 ? L.pressureHigh : cur.pressure_msl <= 1002 ? L.pressureLow : L.pressureNormal;
+  const trendEl = $("#pressure-trend");
+  if (trendEl) {
+    const pArr = hourly.pressure_msl || [];
+    const past = pArr[Math.max(0, start - 6)], nowP = pArr[start] ?? cur.pressure_msl;
+    trendEl.textContent = past == null || nowP == null ? "" :
+      nowP - past > 1 ? L.pressureRising : past - nowP > 1 ? L.pressureFalling : L.pressureSteady;
+  }
 
   const aqCard = $("#card-aq");
   if (state.aq && state.aq.us_aqi != null) {
@@ -686,7 +773,8 @@ function render() {
     $("#aq-label").textContent = aqi <= 50 ? L.aqGood : aqi <= 100 ? L.aqMod : aqi <= 150 ? L.aqSensitive
       : aqi <= 200 ? L.aqUnhealthy : aqi <= 300 ? L.aqVery : L.aqHazard;
     $("#aq-dot").style.left = Math.min(aqi / 300 * 100, 100) + "%";
-    $("#aq-note").textContent = `${L.aqNote}: ${num(state.aq.pm2_5, 1)} µg/m³`;
+    $("#aq-note").textContent = (aqi <= 50 ? L.aqHealthGood : aqi <= 100 ? L.aqHealthMod
+      : aqi <= 150 ? L.aqHealthSensitive : L.aqHealthBad) + ` ${L.aqNote}: ${num(state.aq.pm2_5, 1)} µg/m³`;
   } else aqCard.hidden = true;
 
   /* AQI breakdown + pollen */
@@ -736,7 +824,10 @@ function render() {
   loadRadar();
   renderCharts(data);
   renderMoon(cur.time);
-  $("#updated-at").textContent = `${L.updated} ${fmtTime(cur.time)}`;
+  state.lastUpdated = new Date();
+  $("#updated-at").textContent = `${L.updated} ${fmtTime(state.lastUpdated.toISOString())}`;
+  renderWidgetPreviews(data, cond);
+  renderMapLayer(data);
   renderSaved();
   renderCityDots();
   updateSaveBtn();
@@ -749,14 +840,15 @@ function drawHourlyCurve(row, hours) {
   const old = row.querySelector("#hourly-curve"); if (old) old.remove();
   if (hours.length < 2) return;
   const w = hours.length * 64, h = 34, pad = 6;
-  const temps = hours.map((x) => x.temp);
+  const temps = hours.map((x) => x.value ?? x.temp);
   const lo = Math.min(...temps), hi = Math.max(...temps), span = Math.max(hi - lo, 1);
   const pts = temps.map((v, i) => [i * 64 + 32, pad + (1 - (v - lo) / span) * (h - pad * 2)]);
   const path = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.id = "hourly-curve"; svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
   svg.setAttribute("width", w); svg.setAttribute("height", h);
-  svg.innerHTML = `<path d="${path}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` +
+  const area = path + ` L${pts[pts.length-1][0].toFixed(1)} ${h} L${pts[0][0].toFixed(1)} ${h} Z`;
+  svg.innerHTML = `<defs><linearGradient id="hourly-area-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,255,255,.42)"/><stop offset="1" stop-color="rgba(255,255,255,.02)"/></linearGradient></defs><path class="hourly-area" d="${area}" fill="url(#hourly-area-grad)"/><path d="${path}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` +
     pts.map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#fff"/>`).join("");
   const wrap = document.createElement("div");
   wrap.style.cssText = "flex-basis:100%";
@@ -824,10 +916,13 @@ function startParticles(fam) {
     if (kind === "rain") {
       ctx.strokeStyle = "rgba(210,235,255,.55)"; ctx.lineWidth = 1.4; ctx.lineCap = "round";
       ctx.beginPath();
+      const windKmh = state.data?.current?.wind_speed_10m || 0;
+      const windDir = state.data?.current?.wind_direction_10m ?? 270;
+      const slant = Math.max(-9, Math.min(9, Math.sin((windDir + 180) * Math.PI / 180) * (2 + windKmh / 6)));
       for (const d of drops) {
-        ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 2.4, d.y + d.l);
-        d.y += d.s * dt; d.x -= 1.6 * dt;
-        if (d.y > canvas.height) { d.y = -20; d.x = Math.random() * (canvas.width + 100); }
+        ctx.moveTo(d.x, d.y); ctx.lineTo(d.x + slant * (d.l / 16), d.y + d.l);
+        d.y += d.s * dt; d.x += slant * 0.55 * dt;
+        if (d.y > canvas.height || d.x < -30 || d.x > canvas.width + 30) { d.y = -20; d.x = Math.random() * (canvas.width + 100) - 50; }
       }
       ctx.stroke();
     } else {
@@ -1359,6 +1454,7 @@ function onScroll() {
     const y = scrollY;
     const p = Math.min(1, Math.max(0, (y - 90) / 170));
     document.documentElement.style.setProperty("--hero-p", p.toFixed(3));
+    document.documentElement.style.setProperty("--scroll-shade", Math.min(.42, y / 2600).toFixed(3));
     document.body.classList.toggle("condensed", y > 240);
   });
 }
@@ -1436,6 +1532,163 @@ if (cityInput) {
     }
   }, { passive: true });
 })();
+
+/* ================= v5: iPhone fidelity + richness ================= */
+function haptic(ms = 10) {
+  try { if (navigator.vibrate && !state.reduceMotion) navigator.vibrate(ms); } catch {}
+}
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button, .city-row, .saved-chip")) haptic(8);
+}, { passive: true });
+
+/* hourly strip with metric tabs + sunrise/sunset markers */
+function renderHourlyStrip(data, start) {
+  const L = t(), hourly = data.hourly, daily = data.daily;
+  const metric = state.hourlyMetric;
+  const cells = [];
+  const sunEvents = [];
+  for (let d = 0; d < Math.min(3, daily.time.length); d++) {
+    if (daily.sunrise[d]) sunEvents.push({ iso: daily.sunrise[d], kind: "sunrise", label: L.sunrise });
+    if (daily.sunset[d]) sunEvents.push({ iso: daily.sunset[d], kind: "sunset", label: L.sunset });
+  }
+  for (let i = start; i < Math.min(start + 24, hourly.time.length); i++) {
+    const iso = hourly.time[i], h = new Date(iso).getHours();
+    for (const ev of sunEvents) {
+      if (ev.iso.slice(0, 13) === iso.slice(0, 13) && new Date(ev.iso) >= new Date(hourly.time[start])) {
+        cells.push({ sun: ev.kind, label: fmtTime(ev.iso), title: ev.label, value: null });
+      }
+    }
+    let value, display;
+    if (metric === "feels") { value = hourly.apparent_temperature?.[i] ?? hourly.temperature_2m[i]; display = temp(value); }
+    else if (metric === "precip") { value = Number(hourly.precipitation?.[i]) || 0; display = num(value, 1) + "mm"; }
+    else if (metric === "wind") { value = Number(hourly.wind_speed_10m?.[i]) || 0; display = num(windConv(value)); }
+    else if (metric === "uv") { value = Number(hourly.uv_index?.[i]) || 0; display = num(value, 1); }
+    else { value = hourly.temperature_2m[i]; display = temp(value); }
+    cells.push({
+      label: i === start ? L.now : hourLabel(iso),
+      code: hourly.weather_code[i], temp: hourly.temperature_2m[i], value, display,
+      pop: hourly.precipitation_probability ? hourly.precipitation_probability[i] : null,
+      isDay: h >= 6 && h < 20 ? 1 : 0, now: i === start,
+    });
+  }
+  const row = $("#hourly-row");
+  row.innerHTML = cells.map((c) => c.sun ? `
+    <div class="hour sun-marker" title="${c.title}">
+      <div class="hour-time">${c.label}</div>
+      <div class="hour-icon sun-marker-icon">${c.sun === "sunrise" ? "↑" : "↓"}</div>
+      <div class="hour-pop"></div>
+      <div class="hour-temp sun-marker-label">${c.title}</div>
+    </div>` : `
+    <div class="hour${c.now ? " now" : ""}">
+      <div class="hour-time">${c.label}</div>
+      <div class="hour-icon">${icon(c.code, c.isDay)}</div>
+      <div class="hour-pop">${c.pop >= 20 ? faDigits(c.pop) + "%" : ""}</div>
+      <div class="hour-temp">${c.display}</div>
+    </div>`).join("");
+  const curveCells = cells.map((c) => ({ ...c, value: c.value ?? (cells.find((x) => x.value != null)?.value ?? 0) }));
+  drawHourlyCurve(row, curveCells);
+}
+function tabKeyboard(selector, attr, apply) {
+  const tabs = [...document.querySelectorAll(selector)];
+  tabs.forEach((b, idx) => {
+    b.addEventListener("click", () => apply(b.dataset[attr]));
+    b.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      const rtl = state.lang === "fa";
+      let next = idx;
+      if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      else next = (idx + ((e.key === "ArrowRight") !== rtl ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[next].focus(); apply(tabs[next].dataset[attr]);
+    });
+  });
+}
+tabKeyboard("[data-hourly]", "hourly", (v) => { state.hourlyMetric = v; haptic(8); if (state.data) render(); });
+tabKeyboard("[data-map]", "map", (v) => { state.mapLayer = v; haptic(8); if (state.data) renderMapLayer(state.data); });
+
+/* lightning flash for storms */
+let lightningTimer = null;
+function updateLightning(fam) {
+  if (lightningTimer) { clearInterval(lightningTimer); lightningTimer = null; }
+  const el = $("#lightning"); if (!el) return;
+  el.classList.remove("flash");
+  if (fam !== "storm" || state.reduceMotion || reducedMotion) return;
+  const flash = () => {
+    if (document.hidden) return;
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    setTimeout(() => el.classList.remove("flash"), 700);
+  };
+  lightningTimer = setInterval(() => { if (Math.random() < .55) flash(); }, 4200);
+}
+
+/* map layers: precip radar tiles; temp/wind local gradient approximation */
+function renderMapLayer(data) {
+  const L = t(), layer = state.mapLayer;
+  document.querySelectorAll("[data-map]").forEach((b) => {
+    b.classList.toggle("selected", b.dataset.map === layer);
+    b.setAttribute("aria-selected", String(b.dataset.map === layer));
+    b.tabIndex = b.dataset.map === layer ? 0 : -1;
+  });
+  const title = $("#map-title");
+  if (title) { title.removeAttribute("data-i18n"); title.textContent = layer === "temp" ? L.mapTemp : layer === "wind" ? L.mapWind : L.mapPrecip; }
+  const overlay = $("#map-overlay"), legend = $("#map-legend"), note = $("#map-note");
+  const cur = data.current;
+  if (layer === "precip") {
+    if (overlay) overlay.style.background = "transparent";
+    if (legend) legend.textContent = L.mapLegendPrecip;
+    if (note) note.textContent = "";
+    $("#radar-canvas").style.opacity = "1";
+    return;
+  }
+  $("#radar-canvas").style.opacity = ".28";
+  if (layer === "temp") {
+    const v = cur.temperature_2m;
+    const hue = Math.max(210 - (v + 10) * 5.2, 0);
+    if (overlay) overlay.style.background =
+      `radial-gradient(circle at 50% 50%, hsla(${hue},92%,55%,.78), hsla(${hue + 45},88%,48%,.42) 46%, hsla(${hue + 95},82%,42%,.16) 78%)`;
+    if (legend) legend.textContent = `${L.mapLegendTemp} · ${temp(v)}`;
+  } else {
+    const v = cur.wind_speed_10m || 0, dir = (cur.wind_direction_10m || 0) + 180;
+    const strength = Math.min(.82, .22 + v / 55);
+    if (overlay) overlay.style.background =
+      `repeating-linear-gradient(${dir}deg, rgba(125,211,252,${strength}) 0 10px, rgba(59,130,246,.18) 10px 26px)`;
+    if (legend) legend.textContent = `${L.mapLegendWind} · ${windText(v)}`;
+  }
+  if (note) note.textContent = L.mapApprox;
+}
+
+/* widget previews in settings */
+function renderWidgetPreviews(data, cond) {
+  const L = t(), cur = data.current, daily = data.daily;
+  const hl = `${L.high}:${temp(daily.temperature_2m_max[0])}  ${L.low}:${temp(daily.temperature_2m_min[0])}`;
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  set("#wp-small-city", state.city.name); set("#wp-med-city", state.city.name);
+  set("#wp-small-temp", temp(cur.temperature_2m)); set("#wp-med-temp", temp(cur.temperature_2m));
+  set("#wp-small-cond", cond); set("#wp-med-cond", cond);
+  set("#wp-small-hl", hl); set("#wp-med-hl", hl);
+  const ic = $("#wp-small-icon"); if (ic) ic.innerHTML = icon(cur.weather_code, cur.is_day);
+  const start = currentHourIndex(data);
+  const hoursEl = $("#wp-med-hours");
+  if (hoursEl) hoursEl.innerHTML = data.hourly.time.slice(start, start + 5).map((iso, k) => {
+    const i = start + k, h = new Date(iso).getHours();
+    return `<div class="wp-hour"><span>${k === 0 ? L.now : hourLabel(iso)}</span>${icon(data.hourly.weather_code[i], h >= 6 && h < 20 ? 1 : 0)}<strong>${temp(data.hourly.temperature_2m[i])}</strong></div>`;
+  }).join("");
+}
+const wc = $("#widget-copy-btn"), ws = $("#widget-share-btn");
+if (wc) wc.addEventListener("click", () => $("#copy-btn").click());
+if (ws) ws.addEventListener("click", () => $("#share-btn").click());
+
+/* pause particles/lightning when tab hidden */
+document.addEventListener("visibilitychange", () => {
+  if (!state.data) return;
+  if (document.hidden) {
+    if (particleAnim) cancelAnimationFrame(particleAnim);
+    particleAnim = null;
+  } else {
+    startParticles(sceneFamily(state.data.current.weather_code));
+  }
+});
 
 buildStars();
 applyTheme(state.theme);
