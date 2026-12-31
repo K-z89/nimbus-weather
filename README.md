@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="130" alt="Nimbus mascot">
 
-# 🌤️ Nimbus Weather ✨ v4
+# 🌤️ Nimbus Weather ✨ v5
 
 ### A tiny, cute weather app with animated skies ☁️🌧️❄️
 
@@ -64,6 +64,14 @@ No build step, no framework, no API key. Just open it and it works. 🚀
 - 🏙️ **Full-screen city list** — gradient mini cards per city (local time, temperature, condition, H/L), search-to-add at the top, swipe to delete
 - 🌅 **Living sky** — sun and moon travel across the sky by time of day, subtle film grain + vignette
 - ⚙️ **iOS grouped settings** — grouped rows with hairlines and green switches
+- 🌫️ **Condition sky layers (v5)** — wind-angled rain, snow, drifting fog bands, lightning flashes, parallax cloud layers, scroll-linked sky darkening and vibrant card material
+- 📊 **Hourly metric tabs** — temperature / feels-like / precipitation / wind / UV inside the hourly card, area-filled curve, sunrise & sunset markers in the strip
+- 📅 **Expandable days** — tap a day to expand inline (hourly mini strip + facts), full-detail sheet still available; range bars share one global week scale
+- 🗺️ **Map layers** — Precipitation (RainViewer radar) / Temperature / Wind tabs with legend and timeline scrubber; temperature & wind are a local gradient approximation from forecast data
+- 🧭 **iOS-exact detail sentences** — UV protection by level, feels-like vs actual, dew-point comfort, visibility sentence, pressure trend arrow, precipitation last/next 24h, AQI health guidance, approximate moonrise/moonset, dawn/dusk
+- ℹ️ **About weather data** footer with last-updated time (Open-Meteo + RainViewer)
+- 🧩 **Widget previews** — small & medium live widget mockups in settings with copy/share
+- 📳 **Haptics** on taps (guarded `navigator.vibrate`), particles pause when the tab is hidden, keyboard-friendly tabs
 
 ## 🎨 Themes
 
