@@ -2,7 +2,7 @@
 
 <img src="assets/icon.svg" width="130" alt="Nimbus mascot">
 
-# 🌤️ Nimbus Weather ✨
+# 🌤️ Nimbus Weather ✨ v2
 
 ### A tiny, cute weather app with animated skies ☁️🌧️❄️
 
@@ -36,9 +36,22 @@ No build step, no framework, no API key. Just open it and it works. 🚀
 - 💖 **Saved cities** — tap the heart, chips are stored locally
 - 📍 **Geolocation** — one tap to your local weather
 - 🌍 **English / فارسی** — full RTL Persian mode with Persian digits
+- 🎨 **12 themes** — Auto Sky, **Petroleum Indigo** (آبی نفتی و نیلی) ✦, **Cream Noir** (کرم و مشکی) ✦, Ocean, Aurora, Sunset, Rose, Forest, Lavender, Midnight, Sand and Mono, with a glass theme picker and live previews
+- ⚙️ **Settings sheet** — theme, units, language and refresh in one place
+- 🗣️ **Conditions summary** — an iPhone-style sentence about the day ahead
+- ⚠️ **Severe-weather banner** — thunderstorms, heavy rain/snow, ice, damaging gusts and extreme UV
+- 🌧️ **Precipitation chart** — the next 24 hours at a glance
+- 💨 **Wind chart** — hourly wind with the peak highlighted
+- 🌙 **Moon phase** — illumination, phase name and moon age
+- 👆 **Swipe between saved cities** with iPhone-style page dots
+- ✨ **Micro-polish** — animated temperature, skeleton shimmer, springy taps, scroll-snapping hours with fading edges
 - 🌡️ **°C / °F toggle**
 - 📱 **PWA** — installable, offline shell via service worker
 - ♿ **Reduced motion** respected, responsive from phone to desktop
+
+## 🎨 Themes
+
+Open the palette button (top bar) and pick a look — it is remembered on your device. Themes recolor the sky and glass surfaces while the live weather effects (clouds, rain, snow, stars) keep adapting to real conditions. The two signature themes are **Petroleum Indigo** — deep petroleum teal melting into indigo — and **Cream Noir** — warm cream surfaces with elegant black ink. 🖤🤍
 
 ## 🛰️ Data
 
